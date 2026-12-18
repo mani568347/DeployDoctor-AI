@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# Django / data
+db.sqlite3
+application.log
+
+# Environment & local secrets
+.env
+.env.*
+*.secret
+
+# Temporary / OS files
+*.tmp
+*.swp
+.DS_Store
