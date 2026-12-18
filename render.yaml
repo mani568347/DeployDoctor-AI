@@ -13,9 +13,9 @@ services:
     healthCheckPath: /health/
     envVars:
       - key: PYTHON_VERSION
-        # Render's Python runtime version. Django 4.2 and gunicorn 22 both
-        # support Python 3.12.
-        value: "3.12"
+        # Render's Python runtime version. Django 4.2 supports 3.10-3.13 and
+        # gunicorn 22 supports 3.10, so 3.10 matches the local environment.
+        value: "3.10"
       - key: SECRET_KEY
         # Render can generate a value; set a strong one in the dashboard too.
         generateValue: true
