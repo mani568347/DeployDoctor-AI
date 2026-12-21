@@ -13,6 +13,10 @@ SECRET_KEY = os.environ.get(
     "SECRET_KEY", "django-insecure-deploydoctor-demo-do-not-use-in-production"
 )
 
+# EXP-004 fault: lab-only required env var, no default on purpose —
+# the service fails startup with KeyError when it is not set.
+EXP004_LAB_ENV = os.environ["EXP004_LAB_ENV"]
+
 # DEBUG defaults to True for local development; set DEBUG=false in Render.
 DEBUG = os.environ.get("DEBUG", "true").lower() == "true"
 
