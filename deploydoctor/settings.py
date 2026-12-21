@@ -3,6 +3,7 @@
 Keep this minimal and beginner-friendly. No database, no auth, no admin.
 """
 import os
+import urllib.parse
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -75,8 +76,24 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "deploydoctor.wsgi.application"
 
-# This demo uses no database.
+# This demo uses no database on main.
+# EXP-005 fault (lab-only): a Postgres backend driven by a single env var,
+# EXP005_DATABASE_URL. Unset or malformed keeps DATABASES empty; when set it
+# points /health/ at a real connection. No default — one variable.
 DATABASES = {}
+_exp005_db_url = os.environ.get("EXP005_DATABASE_URL", "").strip()
+if _exp005_db_url:
+    _exp005_parsed = urllib.parse.urlparse(_exp005_db_url)
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": _exp005_parsed.path.lstrip("/"),
+            "USER": _exp005_parsed.username,
+            "PASSWORD": _exp005_parsed.password,
+            "HOST": _exp005_parsed.hostname,
+            "PORT": str(_exp005_parsed.port) if _exp005_parsed.port else "5432",
+        }
+    }
 
 # ---------------------------------------------------------------------------
 # Logging: every line carries a timestamp, level and logger name.
